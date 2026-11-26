@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Added `-SkipSafeRotation` switch parameter to `New-AzCosmosDBAccountKey` to bypass the account key last-usage safety check during key regeneration.
 
 ## Version 1.22.0
 * Regenerated the Cosmos DB management SDK with stable API version 2026-03-15.

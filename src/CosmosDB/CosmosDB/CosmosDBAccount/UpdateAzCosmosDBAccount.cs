@@ -268,6 +268,32 @@ namespace Microsoft.Azure.Commands.CosmosDB
                     };
                 }
             }
+
+            if (BackupRetentionLockExpirationTimestamp.HasValue)
+            {
+                if (databaseAccountUpdateParameters.BackupPolicy == null)
+                {
+                    if (readDatabase.BackupPolicy is ContinuousModeBackupPolicy existingContinuous)
+                    {
+                        databaseAccountUpdateParameters.BackupPolicy = new ContinuousModeBackupPolicy
+                        {
+                            ContinuousModeProperties = existingContinuous.ContinuousModeProperties
+                        };
+                    }
+                    else if (readDatabase.BackupPolicy is PeriodicModeBackupPolicy existingPeriodic)
+                    {
+                        databaseAccountUpdateParameters.BackupPolicy = new PeriodicModeBackupPolicy
+                        {
+                            PeriodicModeProperties = existingPeriodic.PeriodicModeProperties
+                        };
+                    }
+                    else
+                    {
+                        databaseAccountUpdateParameters.BackupPolicy = new PeriodicModeBackupPolicy();
+                    }
+                }
+                databaseAccountUpdateParameters.BackupPolicy.BackupRetentionLockExpirationTimestamp = BackupRetentionLockExpirationTimestamp.Value.ToUniversalTime();
+            }
             
             // Update analytical storage schema type.
             databaseAccountUpdateParameters.AnalyticalStorageConfiguration = CreateAnalyticalStorageConfiguration(AnalyticalStorageSchemaType);

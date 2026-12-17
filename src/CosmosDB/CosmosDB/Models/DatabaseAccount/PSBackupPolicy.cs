@@ -35,6 +35,7 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
                 PeriodicModeBackupPolicy periodicModeBackupPolicy = backupPolicy as PeriodicModeBackupPolicy;
                 BackupIntervalInMinutes = periodicModeBackupPolicy.PeriodicModeProperties.BackupIntervalInMinutes;
                 BackupRetentionIntervalInHours = periodicModeBackupPolicy.PeriodicModeProperties.BackupRetentionIntervalInHours;
+                BackupRetentionLockExpirationTimestamp = periodicModeBackupPolicy.BackupRetentionLockExpirationTimestamp;
                 BackupType = PeriodicModeBackupType;
                 BackupStorageRedundancy = periodicModeBackupPolicy.PeriodicModeProperties.BackupStorageRedundancy;
             }
@@ -42,6 +43,7 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
             {
                 ContinuousModeBackupPolicy continuousModeBackupPolicy = backupPolicy as ContinuousModeBackupPolicy;
                 Tier = continuousModeBackupPolicy.ContinuousModeProperties.Tier;
+                BackupRetentionLockExpirationTimestamp = continuousModeBackupPolicy.BackupRetentionLockExpirationTimestamp;
                 BackupType = ContinuousModeBackupType;
             }
 
@@ -61,6 +63,8 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
 
         public string Tier { get; set; }
 
+        public System.DateTime? BackupRetentionLockExpirationTimestamp { get; set; }
+
         public PSBackupPolicyMigrationState BackupPolicyMigrationState { get; set;}
 
         public BackupPolicy ToSDKModel()
@@ -73,7 +77,8 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
                     ContinuousModeProperties = new ContinuousModeProperties()
                     {
                         Tier = Tier
-                    }
+                    },
+                    BackupRetentionLockExpirationTimestamp = BackupRetentionLockExpirationTimestamp
                 };
 
                 backupPolicy = continuousModeBackupPolicy;
@@ -87,7 +92,8 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
                         BackupIntervalInMinutes = BackupIntervalInMinutes,
                         BackupRetentionIntervalInHours = BackupRetentionIntervalInHours,
                         BackupStorageRedundancy = BackupStorageRedundancy
-                    }
+                    },
+                    BackupRetentionLockExpirationTimestamp = BackupRetentionLockExpirationTimestamp
                 };
 
                 backupPolicy = periodicModeBackupPolicy;

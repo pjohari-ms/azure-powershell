@@ -280,7 +280,8 @@ namespace Microsoft.Azure.Commands.CosmosDB
                             BackupIntervalInMinutes = BackupIntervalInMinutes,
                             BackupRetentionIntervalInHours = BackupRetentionIntervalInHours,
                             BackupStorageRedundancy = BackupStorageRedundancy
-                        }
+                        },
+                        BackupRetentionLockExpirationTimestamp = BackupRetentionLockExpirationTimestamp
                     };
                 }
                 else if (BackupPolicyType.Equals(PSBackupPolicy.ContinuousModeBackupType, StringComparison.OrdinalIgnoreCase))
@@ -296,7 +297,8 @@ namespace Microsoft.Azure.Commands.CosmosDB
                         ContinuousModeProperties = new ContinuousModeProperties()
                         {
                             Tier = ContinuousTier
-                        }
+                        },
+                        BackupRetentionLockExpirationTimestamp = BackupRetentionLockExpirationTimestamp
                     };
                 }
                 else
@@ -305,7 +307,7 @@ namespace Microsoft.Azure.Commands.CosmosDB
                     return;
                 }
             }
-            else if (BackupIntervalInMinutes.HasValue || BackupRetentionIntervalInHours.HasValue || !string.IsNullOrEmpty(BackupStorageRedundancy))
+            else if (BackupIntervalInMinutes.HasValue || BackupRetentionIntervalInHours.HasValue || !string.IsNullOrEmpty(BackupStorageRedundancy) || BackupRetentionLockExpirationTimestamp.HasValue)
             {
                 databaseAccountCreateUpdateParameters.BackupPolicy = new PeriodicModeBackupPolicy()
                 {
@@ -314,7 +316,8 @@ namespace Microsoft.Azure.Commands.CosmosDB
                         BackupIntervalInMinutes = BackupIntervalInMinutes,
                         BackupRetentionIntervalInHours = BackupRetentionIntervalInHours,
                         BackupStorageRedundancy = BackupStorageRedundancy
-                    }
+                    },
+                    BackupRetentionLockExpirationTimestamp = BackupRetentionLockExpirationTimestamp
                 };
             }
 

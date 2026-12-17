@@ -61,6 +61,7 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
             ApiProperties = new PSApiProperties(databaseAccountGetResults.ApiProperties);
             EnableAnalyticalStorage = databaseAccountGetResults.EnableAnalyticalStorage;
             EnableBurstCapacity = databaseAccountGetResults.EnableBurstCapacity;
+            PerPartitionAutomaticFailoverEnabled = databaseAccountGetResults.PerPartitionAutomaticFailoverEnabled;
             NetworkAclBypass = databaseAccountGetResults.NetworkAclBypass;
             NetworkAclBypassResourceIds = databaseAccountGetResults.NetworkAclBypassResourceIds;
             InstanceId = databaseAccountGetResults.InstanceId;
@@ -272,6 +273,10 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
         // Summary:
         //     Gets or sets flag to indicate whether per-region, per-partition autoscale is enabled.
         public bool? EnablePerRegionPerPartitionAutoscale { get; set; }
+        //
+        // Summary:
+        //     Gets or sets flag to indicate whether Per-Partition Automatic Failover is enabled.
+        public bool? PerPartitionAutomaticFailoverEnabled { get; set; }
         //
         //
         // Summary:

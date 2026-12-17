@@ -175,6 +175,7 @@ namespace Microsoft.Azure.Commands.CosmosDB.Helpers
         public const string EmbeddingSourceEndpointHelpMessage = "The endpoint URL of the AI model provider resource.";
         public const string EmbeddingSourceDeploymentNameHelpMessage = "The model deployment name used for generating embeddings.";
         public const string EmbeddingSourceModelNameHelpMessage = "The name of the embedding model.";
+        public const string EmbeddingSourceAuthTypeHelpMessage = "The authentication type for the embedding source. Defaults to 'Entra'.";
         public const string IndexingPolicyVectorIndexHelpMessage = "Array of strings containing path to the vector field in the document.";
 
         //SQL Client Side Encryption

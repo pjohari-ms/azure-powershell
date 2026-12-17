@@ -15,6 +15,8 @@
 using System.Management.Automation;
 using Microsoft.Azure.Commands.CosmosDB.Helpers;
 using Microsoft.Azure.Commands.CosmosDB.Models;
+using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
+using Microsoft.Azure.Management.CosmosDB.Models;
 
 namespace Microsoft.Azure.Commands.CosmosDB
 {
@@ -37,6 +39,11 @@ namespace Microsoft.Azure.Commands.CosmosDB
         [ValidateNotNullOrEmpty]
         public string ModelName { get; set; }
 
+        [Parameter(Mandatory = false, HelpMessage = Constants.EmbeddingSourceAuthTypeHelpMessage)]
+        [PSArgumentCompleter(EmbeddingSourceAuthenticationType.Entra)]
+        [ValidateNotNullOrEmpty]
+        public string AuthType { get; set; }
+
         public override void ExecuteCmdlet()
         {
             PSEmbeddingSource embeddingSource = new PSEmbeddingSource
@@ -45,7 +52,7 @@ namespace Microsoft.Azure.Commands.CosmosDB
                 Endpoint = Endpoint,
                 DeploymentName = DeploymentName,
                 ModelName = ModelName,
-                AuthType = "Entra"
+                AuthType = string.IsNullOrEmpty(AuthType) ? EmbeddingSourceAuthenticationType.Entra : AuthType
             };
 
             WriteObject(embeddingSource);

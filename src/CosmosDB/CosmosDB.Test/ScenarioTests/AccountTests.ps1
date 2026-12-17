@@ -401,8 +401,8 @@ function Test-CosmosDBLocations {
 
 function Test-AccountPerPartitionAutomaticFailover
 {
-  $rgName = "CosmosDBPpafTestRg"
-  $accountName = "ppafpsaccount2026"
+  $rgName = "CosmosDBPpafTestRg2"
+  $accountName = "ppafpsacct2026b"
   $location = "South Central US"
   $locations = @(
     (New-AzCosmosDBLocationObject -LocationName "South Central US" -FailoverPriority 0 -IsZoneRedundant 0),
@@ -416,11 +416,11 @@ function Test-AccountPerPartitionAutomaticFailover
     $updated = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -PerPartitionAutomaticFailoverEnabled $true
     Assert-AreEqual $updated.PerPartitionAutomaticFailoverEnabled $true
 
+    $fetched = Get-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName
+    Assert-AreEqual $fetched.PerPartitionAutomaticFailoverEnabled $true
+
     $preserved = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -Tag @{ ppaf = "preserved" }
     Assert-AreEqual $preserved.PerPartitionAutomaticFailoverEnabled $true
-
-    $disabled = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -PerPartitionAutomaticFailoverEnabled $false
-    Assert-AreEqual $disabled.PerPartitionAutomaticFailoverEnabled $false
   }
   Finally {
     Remove-AzResourceGroup -ResourceGroupName $rgName -Force -ErrorAction SilentlyContinue

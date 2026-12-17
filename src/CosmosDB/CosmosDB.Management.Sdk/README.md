@@ -26,8 +26,8 @@ title: CosmosDBManagementClient
 
 ### 
 ``` yaml 
-commit: e939f1954da28bf8957a6486571e9db24b22d07c
-previewapiversion: "2026-04-01-preview"
+commit: bef29bc88400d23665b90ef5b2c07b4f711ffffe
+previewapiversion: "2026-09-01-preview"
 input-file:
   - https://github.com/Azure/azure-rest-api-specs/tree/$(commit)/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/preview/$(previewapiversion)/openapi.json
 

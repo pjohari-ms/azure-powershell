@@ -78,5 +78,12 @@ namespace Microsoft.Azure.Commands.CosmosDB.Test.ScenarioTests.ScenarioTest
         {
             TestRunner.RunTestScript("Test-CosmosDBLocations");
         }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestAccountPerPartitionAutomaticFailover()
+        {
+            TestRunner.RunTestScript("Test-AccountPerPartitionAutomaticFailover");
+        }
     }
 }

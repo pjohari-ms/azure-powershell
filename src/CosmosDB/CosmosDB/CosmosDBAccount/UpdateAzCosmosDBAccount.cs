@@ -109,6 +109,10 @@ namespace Microsoft.Azure.Commands.CosmosDB
             {
                 databaseAccountUpdateParameters.EnableBurstCapacity = EnableBurstCapacity;
             }
+            if (PerPartitionAutomaticFailoverEnabled != null)
+            {
+                databaseAccountUpdateParameters.PerPartitionAutomaticFailoverEnabled = PerPartitionAutomaticFailoverEnabled;
+            }
             if(EnableMaterializedViews != null)
             {
                 databaseAccountUpdateParameters.EnableMaterializedViews = EnableMaterializedViews;

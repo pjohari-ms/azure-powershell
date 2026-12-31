@@ -19,7 +19,6 @@
 -->
 
 ## Upcoming Release
-* Regenerated the Cosmos DB management SDK with preview API version 2026-09-01-preview.
 * Added soft delete cmdlets for Cosmos DB accounts, SQL databases, and SQL containers
     - `Get-AzCosmosDBSoftDeletedAccount`: List or get soft-deleted database accounts by location
     - `Remove-AzCosmosDBSoftDeletedAccount`: Permanently purge a soft-deleted database account
@@ -36,6 +35,7 @@
     - `-MinMinutesBeforePermanentDeletionAllowed`: Set minimum wait time before permanent deletion
 * Upgraded `Azure.Security.KeyVault.Keys` to `4.10.0` to align with other modules.
 * Added Garnet cache cluster management cmdlets: `New-AzCosmosDBGarnetCluster`, `Get-AzCosmosDBGarnetCluster`, `Update-AzCosmosDBGarnetCluster`, `Remove-AzCosmosDBGarnetCluster`.
+* Regenerated the Cosmos DB management SDK with preview API version 2026-09-01-preview.
 
 ## Version 1.21.0
 * Added ChangeSafety Support

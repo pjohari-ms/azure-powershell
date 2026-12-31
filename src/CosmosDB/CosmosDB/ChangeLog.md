@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Regenerated the Cosmos DB management SDK with preview API version 2026-09-01-preview.
 * Added soft delete cmdlets for Cosmos DB accounts, SQL databases, and SQL containers
     - `Get-AzCosmosDBSoftDeletedAccount`: List or get soft-deleted database accounts by location
     - `Remove-AzCosmosDBSoftDeletedAccount`: Permanently purge a soft-deleted database account

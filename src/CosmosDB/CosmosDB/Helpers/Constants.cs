@@ -90,6 +90,7 @@ namespace Microsoft.Azure.Commands.CosmosDB.Helpers
         public const string BackupPolicyHelpMessage = "The backup policy to indicate how the backups of the account should be taken";
         public const string BackupIntervalInMinHelpMessage = "The interval(in minutes) with which backup are taken (only for accounts with periodic mode backups)";
         public const string BackupRetentionInHoursHelpMessage = "The time(in hours) for which each backup is retained (only for accounts with periodic mode backups)";
+        public const string BackupRetentionLockExpirationTimestampHelpMessage = "The UTC expiration timestamp for the continuous backup retention lock.";
         public const string BackupTypeHelpMessage = "The type of backups on the Cosmos DB account. Accepted values: Periodic, Continuous";
         public const string BackupStorageRedundancyHelpMessage = "The redundancy type of the backup Storage account";
         public const string ContinuousTierHelpMessage = "The continuous backup tier of the account";

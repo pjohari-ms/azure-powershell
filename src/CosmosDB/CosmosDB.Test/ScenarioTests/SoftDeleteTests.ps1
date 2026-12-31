@@ -49,11 +49,20 @@ Test soft-deleted SQL database Get, Remove (Purge), and Restore cmdlets
 #>
 function Test-SoftDeletedSqlDatabaseCmdlets
 {
-  $rgName = "cli_test_cosmosdb_softdelete_db_recover2zlh2ej5aqyi6dta5l56ylitgemk6ch5nxvm"
-  $accountName = "clisddacc2weis3cyiry"
+  $rgName = Get-ResourceGroupName
+  $accountName = Get-ResourceName
+  $databaseName = "softdeletedb"
   $location = "West US 2"
 
   Try {
+      New-AzResourceGroup -ResourceGroupName $rgName -Location $location
+      New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -Location $location -ApiKind "Sql" -DisableLocalAuth $true
+      # Soft delete can only be enabled on an existing account
+      Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -EnableSoftDelete $true -SoftDeleteRetentionPeriodInMinutes 2 -MinMinutesBeforePermanentDeletionAllowed 1
+      New-AzCosmosDBSqlDatabase -ResourceGroupName $rgName -AccountName $accountName -Name $databaseName
+      Remove-AzCosmosDBSqlDatabase -ResourceGroupName $rgName -AccountName $accountName -Name $databaseName
+      SleepInRecordMode 60
+
       # List soft-deleted databases in the account
       $softDeletedDatabases = @(Get-AzCosmosDBSqlSoftDeletedDatabase -ResourceGroupName $rgName -AccountName $accountName -Location $location)
       Assert-NotNull $softDeletedDatabases
@@ -69,7 +78,7 @@ function Test-SoftDeletedSqlDatabaseCmdlets
       Assert-AreEqual $database.Id $specificDb.Id
   }
   Finally {
-      # Cleanup is not required for read-only operations
+      Remove-AzResourceGroup -ResourceGroupName $rgName -Force
   }
 }
 
@@ -79,12 +88,22 @@ Test soft-deleted SQL container Get, Remove (Purge), and Restore cmdlets
 #>
 function Test-SoftDeletedSqlContainerCmdlets
 {
-  $rgName = "cli_test_cosmosdb_softdelete_coll_recover6jc7vsfdlzguxvclarpcpbb3wc5utx2dxw"
-  $accountName = "clisddaccgrh3nhasp7j"
-  $databaseName = "clisdddb2ov2b6w"
+  $rgName = Get-ResourceGroupName
+  $accountName = Get-ResourceName
+  $databaseName = "softdeletedb"
+  $containerName = "softdeletecontainer"
   $location = "West US 2"
 
   Try {
+      New-AzResourceGroup -ResourceGroupName $rgName -Location $location
+      New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -Location $location -ApiKind "Sql" -DisableLocalAuth $true
+      # Soft delete can only be enabled on an existing account
+      Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -EnableSoftDelete $true -SoftDeleteRetentionPeriodInMinutes 2 -MinMinutesBeforePermanentDeletionAllowed 1
+      New-AzCosmosDBSqlDatabase -ResourceGroupName $rgName -AccountName $accountName -Name $databaseName
+      New-AzCosmosDBSqlContainer -ResourceGroupName $rgName -AccountName $accountName -DatabaseName $databaseName -Name $containerName -PartitionKeyPath "/id" -PartitionKeyKind Hash
+      Remove-AzCosmosDBSqlContainer -ResourceGroupName $rgName -AccountName $accountName -DatabaseName $databaseName -Name $containerName
+      SleepInRecordMode 60
+
       # List soft-deleted containers in the database
       $softDeletedContainers = @(Get-AzCosmosDBSqlSoftDeletedContainer -ResourceGroupName $rgName -AccountName $accountName -Location $location -DatabaseName $databaseName)
       Assert-NotNull $softDeletedContainers
@@ -100,29 +119,34 @@ function Test-SoftDeletedSqlContainerCmdlets
       Assert-AreEqual $container.Id $specificContainer.Id
   }
   Finally {
-      # Cleanup is not required for read-only operations
+      Remove-AzResourceGroup -ResourceGroupName $rgName -Force
   }
 }
 
 <#
 .SYNOPSIS
-Test soft delete configuration on an existing Cosmos DB account
+Test soft delete configuration on a Cosmos DB account
 #>
 function Test-SoftDeleteConfigurationOnAccount
 {
-  $rgName = "pookela-rg"
-  $accountName = "jorgevo-bugbash-softdelete"
+  $rgName = Get-ResourceGroupName
+  $accountName = Get-ResourceName
+  $location = "West US 2"
 
   Try {
-      # Verify the account exists and has soft delete enabled
+      New-AzResourceGroup -ResourceGroupName $rgName -Location $location
+      New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -Location $location -ApiKind "Sql" -DisableLocalAuth $true
+      # Soft delete can only be enabled on an existing account
+      Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -EnableSoftDelete $true -SoftDeleteRetentionPeriodInMinutes 2 -MinMinutesBeforePermanentDeletionAllowed 1
+      # Verify the account has soft delete enabled
       $account = Get-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName
       Assert-AreEqual $account.Name $accountName
       Assert-NotNull $account.SoftDeleteConfiguration
       Assert-AreEqual $true $account.SoftDeleteConfiguration.SoftDeletionEnabled
-      Assert-AreEqual 43200 $account.SoftDeleteConfiguration.SoftDeleteRetentionPeriodInMinutes
-      Assert-AreEqual 2 $account.SoftDeleteConfiguration.MinMinutesBeforePermanentDeletionAllowed
+      Assert-AreEqual 2 $account.SoftDeleteConfiguration.SoftDeleteRetentionPeriodInMinutes
+      Assert-AreEqual 1 $account.SoftDeleteConfiguration.MinMinutesBeforePermanentDeletionAllowed
   }
   Finally {
-      # No cleanup needed - using existing test account
+      Remove-AzResourceGroup -ResourceGroupName $rgName -Force
   }
 }

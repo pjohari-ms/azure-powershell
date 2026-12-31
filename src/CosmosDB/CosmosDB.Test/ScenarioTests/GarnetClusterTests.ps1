@@ -63,9 +63,11 @@ function Test-GarnetClusterCreateUpdateGetCmdlets
             -NodeSku $NodeSku `
             -ReplicationFactor 4 `
             -ShardCount 1 `
-            -AuthenticationMethod "Entra"
+            -AuthenticationMethod "Entra" `
+            -PersistenceMode "AofAndRdb"
         Assert-NotNull $cluster
         Assert-AreEqual $ClusterName $cluster.Name
+        Assert-AreEqual "AofAndRdb" $cluster.Properties.PersistenceMode
 
         $clusterId = $cluster.Id
 
@@ -86,11 +88,11 @@ function Test-GarnetClusterCreateUpdateGetCmdlets
         $clusterByObject = $clusterByName | Get-AzCosmosDBGarnetCluster
         Assert-AreEqual $clusterId $clusterByObject.Id
 
-        # Update cluster
+        # Update cluster. PersistenceMode can only be set at creation.
         $updatedCluster = Update-AzCosmosDBGarnetCluster `
             -ResourceGroupName $RgName `
             -ClusterName $ClusterName `
-            -PersistenceMode "AofAndRdb"
+            -AuthenticationMethod "Entra"
         Assert-NotNull $updatedCluster
         Assert-AreEqual $clusterId $updatedCluster.Id
         Assert-AreEqual "AofAndRdb" $updatedCluster.Properties.PersistenceMode

@@ -769,12 +769,12 @@ function Test-ProvisionCosmosDBAccountBackupPolicyWithContinuous7DaysCmdLets {
 
 function Test-ProvisionCosmosDBAccountBackupPolicyWithContinuous35DaysCmdLets {
   $rgName = "PSCosmosDBResourceGroup55"
-  $location = "West US"
+  $location = "West Central US"
   $sourceCosmosDBAccountName = "ps-cosmosdb-1255"
   $consistencyLevel = "Session"
   $apiKind = "Sql"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -Location "West Us" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -Location "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 
   $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName -Location $location
   New-AzCosmosDBAccount -ResourceGroupName $rgName -LocationObject $locations -Name $sourceCosmosDBAccountName -ApiKind $apiKind -DefaultConsistencyLevel $consistencyLevel -BackupPolicyType Continuous -ContinuousTier Continuous35Days -DisableLocalAuth $true
@@ -797,7 +797,7 @@ function Test-ProvisionCosmosDBAccountBackupPolicyWithContinuous35DaysCmdLets {
 
 function Test-UpdateCosmosDBAccountBackupPolicyToContinuous35DaysCmdLets {
   $rgName = "PSCosmosDBResourceGroup56"
-  $location = "West US"
+  $location = "West Central US"
   $cosmosDBAccountName = "ps-cosmosdb-1256"
   $apiKind = "Sql"
   $consistencyLevel = "Session"
@@ -831,7 +831,7 @@ function Test-UpdateCosmosDBAccountBackupPolicyToContinuous35DaysCmdLets {
 
 function Test-MigratePeriodicToContinuous35DaysCmdLets {
   $rgName = "PSCosmosDBResourceGroup57"
-  $location = "West US"
+  $location = "West Central US"
   $cosmosDBAccountName = "ps-cosmosdb-1257"
   $apiKind = "Sql"
   $consistencyLevel = "Session"

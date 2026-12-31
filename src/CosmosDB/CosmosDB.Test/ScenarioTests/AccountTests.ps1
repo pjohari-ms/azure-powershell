@@ -398,3 +398,31 @@ function Test-CosmosDBLocations {
   Assert-NotNull $locationProperty.Properties.IsSubscriptionRegionAccessAllowedForAz
   Assert-NotNull $locationProperty.Properties.Status
 }
+
+function Test-AccountPerPartitionAutomaticFailover
+{
+  $rgName = "CosmosDBPpafTestRg2"
+  $accountName = "ppafpsacct2026b"
+  $location = "South Central US"
+  $locations = @(
+    (New-AzCosmosDBLocationObject -LocationName "South Central US" -FailoverPriority 0 -IsZoneRedundant 0),
+    (New-AzCosmosDBLocationObject -LocationName "East US" -FailoverPriority 1 -IsZoneRedundant 0)
+  )
+
+  Try {
+    New-AzResourceGroup -ResourceGroupName $rgName -Location $location
+    New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -LocationObject $locations -ApiKind "Sql"
+
+    $updated = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -PerPartitionAutomaticFailoverEnabled $true
+    Assert-AreEqual $updated.PerPartitionAutomaticFailoverEnabled $true
+
+    $fetched = Get-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName
+    Assert-AreEqual $fetched.PerPartitionAutomaticFailoverEnabled $true
+
+    $preserved = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $accountName -Tag @{ ppaf = "preserved" }
+    Assert-AreEqual $preserved.PerPartitionAutomaticFailoverEnabled $true
+  }
+  Finally {
+    Remove-AzResourceGroup -ResourceGroupName $rgName -Force -ErrorAction SilentlyContinue
+  }
+}
